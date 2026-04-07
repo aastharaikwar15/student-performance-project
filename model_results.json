@@ -1,0 +1,292 @@
+{
+  "dataset_info": {
+    "total_records": 200,
+    "train_size": 160,
+    "test_size": 40,
+    "features_used": [
+      "student_level_encoded",
+      "previous_performance",
+      "attendance_percent",
+      "study_score",
+      "assignment_completion_percent",
+      "internal_marks",
+      "sleep_hours",
+      "screen_time_hours"
+    ],
+    "num_features": 8
+  },
+  "models": {
+    "score_prediction": {
+      "task": "Regression",
+      "primary_model": "Random Forest Regressor",
+      "comparison_model": "Linear Regression",
+      "primary": {
+        "name": "Random Forest Regressor",
+        "r2_score": 0.9361,
+        "mae": 3.5649,
+        "rmse": 4.304,
+        "cv_r2_mean": 0.9454,
+        "cv_r2_std": 0.013,
+        "n_estimators": 150,
+        "max_depth": 12
+      },
+      "comparison": {
+        "name": "Linear Regression",
+        "r2_score": 0.9644,
+        "mae": 2.633,
+        "rmse": 3.2117,
+        "cv_r2_mean": 0.9581,
+        "cv_r2_std": 0.009
+      },
+      "actual_vs_predicted": {
+        "actual": [
+          78.4,
+          74.4,
+          74.5,
+          74.4,
+          48.9,
+          62.5,
+          69.1,
+          92.6,
+          30.0,
+          53.6,
+          90.2,
+          65.2,
+          68.9,
+          35.8,
+          71.9,
+          83.0,
+          72.4,
+          76.1,
+          63.4,
+          57.1,
+          67.7,
+          84.3,
+          71.5,
+          48.3,
+          45.7,
+          64.5,
+          100.0,
+          59.3,
+          82.3,
+          39.9,
+          69.2,
+          39.8,
+          43.3,
+          60.3,
+          29.8,
+          57.6,
+          43.0,
+          40.5,
+          59.9,
+          65.1
+        ],
+        "predicted_rf": [
+          84.43141438191438,
+          79.906235954786,
+          84.86137505087508,
+          75.35156204906205,
+          43.056641798941826,
+          61.055118518518526,
+          68.83376693121693,
+          88.08392041847046,
+          30.264029894179888,
+          57.708555142080165,
+          94.78973124098128,
+          62.74705259740259,
+          59.09314480056979,
+          37.791141005290974,
+          68.76876375661378,
+          87.42975560365562,
+          73.44521058201062,
+          71.60943518518522,
+          65.75242433862435,
+          54.3891105820106,
+          63.42936984126986,
+          82.31367161172162,
+          67.87408641173644,
+          42.635287277537266,
+          41.127831000481024,
+          69.38619761904759,
+          98.33605317460322,
+          58.550562657712675,
+          75.26195517075517,
+          36.47897328042327,
+          72.79938083213082,
+          41.73782171717174,
+          48.55335899470897,
+          61.35559126984128,
+          35.4199466089466,
+          58.300413078588115,
+          42.93213362193363,
+          38.93398648388648,
+          66.17115493025499,
+          62.74790608465609
+        ],
+        "predicted_lr": [
+          83.00480549194762,
+          73.83958826757505,
+          78.91066775959376,
+          75.6130332732686,
+          47.103072775814475,
+          63.160054974760925,
+          68.79034777641652,
+          89.34942040201112,
+          29.265503843577967,
+          55.79496187626674,
+          93.70097827014555,
+          64.26887040341845,
+          61.40212191804406,
+          34.44983602140032,
+          73.59373082716377,
+          87.25543913852184,
+          68.67440714897066,
+          69.91401633583018,
+          64.83089402071647,
+          54.53708428600794,
+          61.86769316166138,
+          79.83277472227819,
+          70.44582428601232,
+          45.64053628580342,
+          44.754914951146205,
+          66.67468866105712,
+          99.44214474444229,
+          57.45903418284867,
+          77.62175626238174,
+          37.11689620106928,
+          69.37110124275691,
+          42.70097737829447,
+          47.15565146352216,
+          63.66445987352943,
+          30.17981470587268,
+          57.764485525569484,
+          46.59630806925454,
+          36.889959400547255,
+          65.63436982603594,
+          63.421254186291186
+        ]
+      },
+      "feature_importance": {
+        "student_level_encoded": 0.0004,
+        "previous_performance": 0.9158,
+        "attendance_percent": 0.0331,
+        "study_score": 0.0188,
+        "assignment_completion_percent": 0.0127,
+        "internal_marks": 0.0115,
+        "sleep_hours": 0.0042,
+        "screen_time_hours": 0.0035
+      }
+    },
+    "needs_attention": {
+      "task": "Binary Classification",
+      "selected_model": "Logistic Regression",
+      "logistic_regression": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "cv_accuracy_mean": 0.97,
+        "cv_accuracy_std": 0.0187
+      },
+      "decision_tree": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "cv_accuracy_mean": 0.975,
+        "cv_accuracy_std": 0.0224
+      },
+      "confusion_matrix": [
+        [
+          29,
+          0
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "labels": [
+        "No Attention (0)",
+        "Needs Attention (1)"
+      ]
+    },
+    "student_type": {
+      "task": "Multi-Class Classification",
+      "model": "Random Forest Classifier",
+      "accuracy": 0.95,
+      "cv_accuracy_mean": 0.91,
+      "cv_accuracy_std": 0.02,
+      "n_estimators": 150,
+      "max_depth": 12,
+      "class_metrics": {
+        "At Risk": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1_score": 0.9474,
+          "support": 9
+        },
+        "Consistent": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1_score": 0.9333,
+          "support": 16
+        },
+        "Critical": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 11
+        },
+        "High Performer": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1_score": 0.8889,
+          "support": 4
+        }
+      },
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          14,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "class_labels": [
+        "At Risk",
+        "Consistent",
+        "Critical",
+        "High Performer"
+      ],
+      "feature_importance": {
+        "student_level_encoded": 0.0047,
+        "previous_performance": 0.3782,
+        "attendance_percent": 0.1652,
+        "study_score": 0.1542,
+        "assignment_completion_percent": 0.1101,
+        "internal_marks": 0.1236,
+        "sleep_hours": 0.0394,
+        "screen_time_hours": 0.0246
+      }
+    }
+  }
+}
